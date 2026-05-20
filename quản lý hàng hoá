@@ -1,10 +1,12 @@
 #include <iostream>
 #include <vector>
 #include <list>
+#include <limits>
+#include "main.h"
 
-using namespace std;
+using namespace std; 
 
-const int TABLE_SIZE = 10;
+const int TABLE_SIZE = 20;
 
 // ================== CẤU TRÚC HÀNG HÓA ==================
 struct HangHoa {
@@ -161,8 +163,7 @@ int main() {
         cout << "5. Xoa tat ca hang hoa\n";
         cout << "0. Thoat\n";
 
-        cout << "\nNhap lua chon: ";
-        cin >> luaChon;
+        NewFunction(luaChon);
 
         switch (luaChon) {
 
@@ -174,7 +175,7 @@ int main() {
             cout << "\nNhap ma hang: ";
             cin >> hh.maHang;
 
-            cin.ignore();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
 
             cout << "Nhap ten hang: ";
             getline(cin, hh.tenHang);
@@ -245,4 +246,10 @@ int main() {
     } while (luaChon != 0);
 
     return 0;
+}
+
+void NewFunction(int &luaChon)
+{
+    cout << "\n Nhap lua chon: ";
+    cin >> luaChon;
 }
